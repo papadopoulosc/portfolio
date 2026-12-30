@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Charalampos Papadopoulos — embedded software engineer working across wireless communications, GNSS, Bluetooth, and embedded Linux.">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Charalampos Papadopoulos — Embedded Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172321;
+      --muted: #596964;
+      --paper: #f5f6f2;
+      --card: #fff;
+      --line: #dce3dd;
+      --accent: #c4ee53;
+      --deep: #20332f;
+      --max: 1120px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .wordmark { text-decoration: none; font-weight: 760; letter-spacing: -.04em; font-size: 1.08rem; }
+    .wordmark span { color: #647d24; }
+    nav { display: flex; gap: 24px; align-items: center; font-size: .88rem; color: var(--muted); }
+    nav a { text-decoration: none; }
+    nav a:hover, a:hover { color: #526d12; }
+    .hero { display: grid; grid-template-columns: 1.4fr .6fr; gap: 48px; align-items: end; padding: 78px 0 68px; }
+    .eyebrow { margin: 0 0 18px; color: #587126; font-size: .76rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 760px; font-size: clamp(3rem, 7vw, 6.15rem); letter-spacing: -.075em; line-height: .96; font-weight: 760; }
+    .hero-copy { max-width: 650px; margin: 24px 0 0; font-size: 1.12rem; color: #45554f; }
+    .contact-card { background: var(--deep); color: #f7faf1; border-radius: 16px; padding: 25px; box-shadow: 0 14px 35px #20332f14; }
+    .contact-card h2 { margin: 0 0 12px; font-size: .8rem; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+    .contact-card a { display: block; margin-top: 9px; text-decoration: none; overflow-wrap: anywhere; }
+    .contact-card .location { color: #d0dad4; font-size: .9rem; margin-top: 15px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 27px; }
+    .chip { display: inline-flex; border: 1px solid #cbd6cc; border-radius: 999px; padding: 6px 12px; color: #40524b; font-size: .8rem; background: #ffffff80; }
+    .section { padding: 65px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 210px 1fr; gap: 35px; margin-bottom: 32px; }
+    .section-head h2 { margin: 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: #587126; }
+    .section-intro { margin: 0; max-width: 700px; font-size: 1.2rem; line-height: 1.5; letter-spacing: -.02em; }
+    .experience { display: grid; grid-template-columns: 210px 1fr; gap: 35px; padding: 25px 0; border-top: 1px solid var(--line); }
+    .date { color: var(--muted); font-size: .88rem; }
+    .jobtop { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+    .job h3 { margin: 0; font-size: 1.16rem; letter-spacing: -.025em; }
+    .company { color: var(--muted); font-weight: 500; }
+    .job p { margin: 5px 0 0; color: var(--muted); font-size: .92rem; }
+    ul { margin: 13px 0 0; padding-left: 19px; }
+    li { padding-left: 3px; margin: 7px 0; color: #35443e; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .panel { padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+    .panel h3 { margin: 0 0 7px; font-size: 1rem; }
+    .panel p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .skill { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 18px 20px; }
+    .skill strong { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: #587126; margin-bottom: 7px; }
+    .skill p { margin: 0; color: #40504a; }
+    .publication { padding: 22px; background: var(--deep); border-radius: 12px; color: #fff; }
+    .publication p { margin: 0; }
+    .publication a { color: var(--accent); }
+    .footer { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 30px 0 42px; color: var(--muted); font-size: .86rem; }
+    .footer a { text-decoration: none; }
+    .small-link { font-weight: 650; color: #526d12; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      nav { gap: 13px; font-size: .78rem; }
+      nav a:nth-child(2) { display: none; }
+      .hero { display: block; padding: 55px 0 45px; }
+      .contact-card { margin-top: 32px; }
+      .section { padding: 45px 0; }
+      .section-head, .experience { grid-template-columns: 1fr; gap: 10px; }
+      .experience { gap: 8px; }
+      .jobtop { display: block; }
+      .two-col, .skills { grid-template-columns: 1fr; }
+      .footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media print {
+      :root { --paper: #fff; --card: #fff; --line: #cfd5d0; }
+      body { background: #fff; font-size: 10pt; }
+      .wrap { width: 100%; }
+      .topbar nav, .chips { display: none; }
+      .hero { padding: 25px 0; grid-template-columns: 1.4fr .6fr; gap: 24px; }
+      h1 { font-size: 38pt; }
+      .section { padding: 22px 0; }
+      .section-head, .experience { grid-template-columns: 145px 1fr; gap: 18px; }
+      .contact-card, .publication { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .experience, .panel, .skill, .publication { break-inside: avoid; }
+      a { text-decoration: none; }
+      .footer { padding: 15px 0; }
+    }
+
+    .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .project-card { padding: 17px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 11px; }
+    .project-card h3 { margin: 0 0 6px; font-size: .98rem; letter-spacing: -.02em; line-height: 1.4; }
+    .project-card p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+    .project-card h3 a { text-decoration: none; }
+    .project-card h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .project-card p a { color: #526d12; font-weight: 650; text-decoration: none; white-space: nowrap; }
+    .project-card p a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="wordmark" href="#top">CHARALAMPOS<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#university-projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="name">
+      <div>
+        <p class="eyebrow">Embedded software · wireless systems</p>
+        <h1 id="name">Charalampos<br>Papadopoulos</h1>
+        <p class="hero-copy">I build and debug embedded software for wireless products, from cellular and GNSS firmware to Bluetooth stacks and embedded Linux systems.</p>
+        <div class="chips" aria-label="Areas of experience">
+          <span class="chip">C / C++</span><span class="chip">LTE / 3GPP</span><span class="chip">GNSS</span><span class="chip">Bluetooth</span><span class="chip">Embedded Linux</span><span class="chip">RTOS</span><span class="chip">FPGA / VHDL</span>
+        </div>
+      </div>
+      <aside class="contact-card" id="contact">
+        <h2>Get in touch</h2>
+        <a href="mailto:xaris.papadopoulos@hotmail.com">xaris.papadopoulos@hotmail.com</a>
+        <a href="tel:+306948259309">+30 694 825 9309</a>
+        <a href="tel:+447525409324">+44 (0)7525 409324</a>
+        <div class="location">Athens, Greece · London, UK</div>
+        <a class="small-link" href="https://github.com/papadopoulosc/portfolio" target="_blank" rel="noreferrer">Portfolio ↗</a>
+      </aside>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Experience</h2>
+          <p class="section-intro">Embedded engineering across communications, positioning, and connected devices.</p>
+        </div>
+
+        <article class="experience">
+          <div class="date">May 2026 — Present<br>Germany · Remote</div>
+          <div class="job">
+            <div class="jobtop"><h3>Contract Embedded Software Engineer <span class="company">· Germinet.ai</span></h3></div>
+            <p>Drone communications · Quectel EG25-G</p>
+            <ul>
+              <li>Built an srsRAN-based LTE test bench pairing a software-defined radio base station with a real EG25-G modem over a cabled RF link.</li>
+              <li>Reproduced radio link failures, handover failures, and ping-pong behavior using SINR fades and operator timer profiles.</li>
+              <li>Reproduced a radio link failure under Telekom timer settings and compared bench signaling with field captures.</li>
+              <li>Worked on modem firmware changes related to drone handover behavior.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience">
+          <div class="date">Feb 2025 — Dec 2025<br>Athens, Greece</div>
+          <div class="job">
+            <h3>Embedded Software Engineer <span class="company">· THEON Sensors</span></h3>
+            <p>Thermis product</p>
+            <ul>
+              <li>Developed microdisplay drivers for night-vision camera products.</li>
+              <li>Integrated a UWB module as a replacement for Wi-Fi in new products.</li>
+              <li>Worked with bare-metal C, I2C, SPI, and Microchip SmartFusion SoCs.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience">
+          <div class="date">Mar 2023 — Jan 2025<br>Remote · Athens, Greece</div>
+          <div class="job">
+            <h3>Embedded Software Engineer (Contract) <span class="company">· Redline Communications project</span></h3>
+            <p>RDL 6000 · 4G protocol stack</p>
+            <ul>
+              <li>Developed Layer 2 and Layer 3 components in C above the FAPI interface.</li>
+              <li>Worked with 3GPP specifications 36.212, 36.321, and 36.331; the physical layer was provided by Texas Instruments.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience">
+          <div class="date">Mar 2022 — Feb 2023<br>Athens, Greece</div>
+          <div class="job">
+            <h3>Embedded Software Engineer <span class="company">· Nokia Networks</span></h3>
+            <p>Nokia Wavence · Xilinx Zynq-7000</p>
+            <ul>
+              <li>Migrated object-oriented C++ software from VxWorks RTOS to Wind River Linux.</li>
+              <li>Updated file-system drivers and worked on software managing and configuring the Broadcom MxL85110 modem.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience">
+          <div class="date">Feb 2020 — Feb 2022<br>Athens, Greece</div>
+          <div class="job">
+            <h3>Embedded Software Engineer <span class="company">· u-blox</span></h3>
+            <p>GNSS firmware</p>
+            <ul>
+              <li>Modified firmware for GNSS signal demodulation, acquisition, and tracking; fixed early/late discriminator and majority-voting safety mechanism issues.</li>
+              <li>Developed support for BeiDou and GPS L5; worked with a custom RTOS and hardware accelerators.</li>
+              <li>Proposed a channel-estimation algorithm to improve positioning accuracy.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience">
+          <div class="date">Jun 2017 — Feb 2020<br>Cambridge, UK</div>
+          <div class="job">
+            <h3>Embedded Software Engineer <span class="company">· Qualcomm</span></h3>
+            <p>Bluetooth software IP</p>
+            <ul>
+              <li>Contributed Bluetooth firmware features including sniff subrating, true wireless synchronization, BLE Data Length Extension, concurrent Classic and BLE connections, CSB receiver implementation, and Classic authentication.</li>
+              <li>Resolved scheduler and dispatcher issues and worked with FPGA emulators, shared-memory IPC, and a Yocto-based embedded Linux project.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="experience">
+          <div class="date">Oct 2016 — Feb 2017<br>London, UK</div>
+          <div class="job">
+            <h3>Embedded Linux Engineer <span class="company">· Amberbox</span></h3>
+            <ul>
+              <li>Built embedded Linux images with Yocto and modified the WM8960 audio codec driver.</li>
+              <li>Developed over-the-air updates, integrated Thread and Zigbee modules, and worked with U-Boot and Barebox.</li>
+              <li>Created a dual-root-filesystem recovery design and updated device trees for SPI and I2C devices.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Education</h2>
+          <p class="section-intro">Electrical and computer engineering, with a focus on embedded systems and digital design.</p>
+        </div>
+        <div class="two-col">
+          <article class="panel">
+            <h3>Delft University of Technology <span class="company">· Netherlands</span></h3>
+            <p>M.S. in Electrical Engineering, Mathematics and Computer Science; minor in Embedded Systems.<br>Sep 2011 — Dec 2014</p>
+          </article>
+          <article class="panel">
+            <h3>University of Patras <span class="company">· Greece</span></h3>
+            <p>Diploma in Electrical and Computer Engineering; GPA 8.65/10 (top 1%).<br>Completed 2009</p>
+          </article>
+          <article class="panel">
+            <h3>Northeastern University <span class="company">· Boston, USA</span></h3>
+            <p>Scholarship-funded graduate study in Computer Engineering; coursework and group participation with NUcar and WINES.<br>Jan 2015 — May 2016</p>
+          </article>
+          <article class="panel">
+            <h3>Selected academic work</h3>
+            <p>VHDL DFE equalizer throughput thesis; FPGA implementation of a DSSS wireless receiver subsystem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Technical skills</h2>
+          <p class="section-intro">Tools and technologies used across embedded software, wireless protocols, and hardware-oriented development.</p>
+        </div>
+        <div class="skills">
+          <div class="skill"><strong>Languages</strong><p>C, C++, Assembly, MATLAB, CUDA, OpenMP, MPI</p></div>
+          <div class="skill"><strong>Embedded systems</strong><p>Embedded Linux, Linux kernel, Yocto, RTOS, POSIX threads, socket programming, drivers, IPC</p></div>
+          <div class="skill"><strong>Wireless and interfaces</strong><p>LTE / 3GPP, GNSS, Bluetooth / BLE, Wi-Fi, UWB, I2C, SPI</p></div>
+          <div class="skill"><strong>Hardware and tools</strong><p>VHDL, Verilog, Xilinx ISE, Quartus II, ARM bus architecture, Git, Perforce, SVN, Jira, Confluence</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="university-projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>University projects</h2>
+          <p class="section-intro">Coursework and independent projects spanning embedded systems, wireless networks, computer architecture, parallel computing, and digital design.</p>
+        </div>
+        <div class="project-list">
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/pagerank" target="_blank" rel="noreferrer">Parallel PageRank on the Northeastern Discovery cluster</a></h3><p>C, Pthreads, OpenMP, MPI, CUDA · Northeastern University, High Performance Computing · <a href="https://github.com/papadopoulosc/portfolio/blob/master/Pagerank_Algorithm_project_report_Papadopoulos.pdf" target="_blank" rel="noreferrer">Report ↗</a></p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/NEU_Wireless_Sensor_Networks_NS2_1.pdf" target="_blank" rel="noreferrer">MAC and network-layer simulation for an underground sensor network</a></h3><p>C, C++ · Northeastern University, Wireless Sensor Networks and Internet of Things · <a href="https://github.com/papadopoulosc/portfolio/blob/master/NEU_Wireless_Sensor_Networks_NS2_1.pdf" target="_blank" rel="noreferrer">Part 1 ↗</a> · <a href="https://github.com/papadopoulosc/portfolio/blob/master/NEU_Wireless_Sensor_Networks_NS2_2.pdf" target="_blank" rel="noreferrer">Part 2 ↗</a></p></article>
+          <article class="project-card"><h3>Flood-detection sensor network using the TI CC3200</h3><p>C, C++ · Northeastern University, Wireless Sensor Networks and Internet of Things</p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/OS_Project_Report_Papadopoulos.pdf" target="_blank" rel="noreferrer">Implementation of parts of the xv6 operating system</a></h3><p>C · Northeastern University, Operating Systems · <a href="https://github.com/papadopoulosc/portfolio/blob/master/OS_Project_Report_Papadopoulos.pdf" target="_blank" rel="noreferrer">Project report ↗</a></p></article>
+          <article class="project-card"><h3>Nordic nRF52832 connection to a SparkFun LSM9DS1 motion sensor</h3><p>C · Driver porting and sensor measurements · Hobby project</p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/x264_coprocessor.pdf" target="_blank" rel="noreferrer">H.264 kernel acceleration on a MicroBlaze VLIW coprocessor</a></h3><p>C · Delft University of Technology, Reconfigurable Computing · <a href="https://github.com/papadopoulosc/portfolio/blob/master/x264_coprocessor.pdf" target="_blank" rel="noreferrer">Project report ↗</a></p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/Sobel_edge_detection_CUDA.cu" target="_blank" rel="noreferrer">Sobel edge detection accelerated on a GPU</a></h3><p>C, CUDA · Northeastern University, High Performance Computing · <a href="https://github.com/papadopoulosc/portfolio/blob/master/Sobel_edge_detection_CUDA.cu" target="_blank" rel="noreferrer">Source ↗</a> · <a href="https://github.com/papadopoulosc/portfolio/blob/master/NEU_High_Performance_Computing_Homeworks/hw6_cuda_sobel_edge_detection.pdf" target="_blank" rel="noreferrer">Report ↗</a></p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/Compilers_Project_Papadopoulos.pdf" target="_blank" rel="noreferrer">MiniC compiler targeting LLVM</a></h3><p>C, LLVM · Northeastern University, Compilers · <a href="https://github.com/papadopoulosc/portfolio/blob/master/Compilers_Project_Papadopoulos.pdf" target="_blank" rel="noreferrer">Project report ↗</a></p></article>
+          <article class="project-card"><h3>Multi-client DNS and server messaging system</h3><p>C, Pthreads, sockets</p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/Quad_Rotor_Helicopter.pdf" target="_blank" rel="noreferrer">Quadrotor control software and sensor filters</a></h3><p>C, MATLAB · Kalman and Butterworth filters · Delft University of Technology, Embedded Software · <a href="https://github.com/papadopoulosc/portfolio/blob/master/Quad_Rotor_Helicopter.pdf" target="_blank" rel="noreferrer">Project report ↗</a></p></article>
+          <article class="project-card"><h3>Parallel image generation on a three-core multiprocessor</h3><p>C, POSIX threads · Delft University of Technology, Computer Architecture</p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/Image_binarization_coprocessor_report.pdf" target="_blank" rel="noreferrer">MicroBlaze coprocessor for grayscale image manipulation</a></h3><p>C, VHDL · Delft University of Technology, VLSI System on Chip · <a href="https://github.com/papadopoulosc/portfolio/blob/master/Image_binarization_coprocessor_report.pdf" target="_blank" rel="noreferrer">Project report ↗</a></p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/OSP_os_project.pdf" target="_blank" rel="noreferrer">Scheduling and interrupt handling for the OSP operating system</a></h3><p>C · Delft University of Technology, Operating Systems · <a href="https://github.com/papadopoulosc/portfolio/blob/master/OSP_os_project.pdf" target="_blank" rel="noreferrer">Project report ↗</a></p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/Canny_edge_detection_on_OMAP.pdf" target="_blank" rel="noreferrer">Canny edge detection on the OMAP3530 BeagleBoard</a></h3><p>C · Work split and tuned across the ARM CPU and TI DSP · Delft University of Technology, Embedded Systems · <a href="https://github.com/papadopoulosc/portfolio/blob/master/Canny_edge_detection_on_OMAP.pdf" target="_blank" rel="noreferrer">Project report ↗</a></p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/uc-OS_motor_control.c" target="_blank" rel="noreferrer">Motor cruise-control software using a real-time OS</a></h3><p>C, VHDL, uC/OS · Delft University of Technology, Real-Time Systems · <a href="https://github.com/papadopoulosc/portfolio/blob/master/uc-OS_motor_control.c" target="_blank" rel="noreferrer">C source ↗</a></p></article>
+          <article class="project-card"><h3>Small-circuit event-driven simulator</h3><p>C · Delft University of Technology, Programming in C</p></article>
+          <article class="project-card"><h3>DFE filter redesign for reduced power consumption</h3><p>VHDL, MATLAB · Delft University of Technology, DSP Architecture</p></article>
+          <article class="project-card"><h3>FFT spectrum analysis migrated to a CPU–FPGA design</h3><p>C, VHDL · Delft University of Technology</p></article>
+          <article class="project-card"><h3>Scan-chain insertion in a digital circuit</h3><p>VHDL, Cadence tools · Delft University of Technology, VLSI Testing</p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/MIPS_assembly.s" target="_blank" rel="noreferrer">MIPS64 assembly optimization exercises</a></h3><p>Assembly · WinMips64 simulator · Delft University of Technology, Computer Architecture · <a href="https://github.com/papadopoulosc/portfolio/blob/master/MIPS_assembly.s" target="_blank" rel="noreferrer">Assembly source ↗</a></p></article>
+          <article class="project-card"><h3><a href="https://github.com/papadopoulosc/portfolio/blob/master/Parallel_Algorithms_LAb.pdf" target="_blank" rel="noreferrer">Parallel prefix/suffix minima, array merge, and linked-list distance</a></h3><p>Pthreads · Delft University of Technology, Parallel Algorithms · <a href="https://github.com/papadopoulosc/portfolio/blob/master/Parallel_Algorithms_LAb.pdf" target="_blank" rel="noreferrer">Lab report ↗</a></p></article>
+          <article class="project-card"><h3>DFE filter and synchronizer implementation</h3><p>MATLAB, Simulink · University of Patras, Communications Systems</p></article>
+          <article class="project-card"><h3>Architecture-aware image-processing kernel optimization for a TI SIMD DSP</h3><p>C · University of Patras, Compilers</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Publication</h2>
+          <p class="section-intro">Research in FPGA-based wireless receiver design.</p>
+        </div>
+        <div class="publication">
+          <p>C. Thomos, C. Papadopoulos, and G. Kalivas, “Design and Implementation in VHDL of a Low Complexity Rake Receiver and Channel Estimator for DS-UWB,” <em>IEEE MELECON</em>, 2010. <a href="https://doi.org/10.1109/melcon.2010.5476334" target="_blank" rel="noreferrer">Read paper ↗</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Charalampos Papadopoulos · Athens, Greece · London, UK</span>
+    <span><a href="mailto:xaris.papadopoulos@hotmail.com">Email</a> · <a href="https://github.com/papadopoulosc/portfolio" target="_blank" rel="noreferrer">Portfolio</a> · <a href="#top">Back to top ↑</a></span>
+  </footer>
+</body>
+</html>
